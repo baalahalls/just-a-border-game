@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dmfxari8g7dve"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yel1f"]
+
+[node name="Player" type="CharacterBody3D" unique_id=976522213]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=208838877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_yel1f")
+
+[node name="Head" type="Node3D" parent="." unique_id=2132520601]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=1465536024]
+unique_name_in_owner = true
