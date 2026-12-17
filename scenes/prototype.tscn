@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dmfxari8g7dve" path="res://scenes/entities/player/player.tscn" id="1_ixygg"]
 [ext_resource type="Texture2D" uid="uid://bhoocqwd0i1qf" path="res://assets/placeholder/kenney_prototype-textures/PNG/Red/texture_08.png" id="2_20kwy"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhfup"]
-albedo_texture = ExtResource("2_20kwy")
+[ext_resource type="Texture2D" uid="uid://88ynvh5yvi0e" path="res://assets/placeholder/kenney_prototype-textures/PNG/Orange/texture_09.png" id="3_e38b3"]
+[ext_resource type="Texture2D" uid="uid://sm61x2pjffkb" path="res://assets/placeholder/kenney_prototype-textures/PNG/Green/texture_09.png" id="4_jmxw3"]
+[ext_resource type="Texture2D" uid="uid://db0lq1cr2ucq" path="res://assets/placeholder/kenney_prototype-textures/PNG/Dark/texture_08.png" id="5_whm2p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_20kwy"]
 
@@ -15,23 +15,22 @@ sky_material = SubResource("ProceduralSkyMaterial_20kwy")
 background_mode = 2
 sky = SubResource("Sky_ixygg")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhfup"]
+albedo_texture = ExtResource("2_20kwy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx354"]
+albedo_texture = ExtResource("3_e38b3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xw5o4"]
+albedo_texture = ExtResource("4_jmxw3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5w0st"]
+albedo_texture = ExtResource("5_whm2p")
+
 [node name="Prototype" type="Node3D" unique_id=1631977839]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2110701517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4811153, -3.3690138)
-
 [node name="Player" parent="." unique_id=976522213 instance=ExtResource("1_ixygg")]
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=873222003]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30755615, -0.7842891, -0.3433838)
-material_override = SubResource("StandardMaterial3D_nhfup")
-size = Vector3(20.477661, 1, 19.947998)
-
-[node name="Label3D" type="Label3D" parent="." unique_id=1575614385]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.235695, 0)
-billboard = 1
-text = "CONTROLE DO JOGADOR"
-font_size = 64
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6949759, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1661378864]
 environment = SubResource("Environment_ixygg")
@@ -39,3 +38,40 @@ environment = SubResource("Environment_ixygg")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2028644992]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 shadow_enabled = true
+
+[node name="PlayerControllerSection" type="Node3D" parent="." unique_id=798527691]
+
+[node name="Cube" type="CSGBox3D" parent="PlayerControllerSection" unique_id=2110701517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0838385, 1.3179073, -4.4520216)
+use_collision = true
+size = Vector3(2.6663818, 3.2370605, 3.1660156)
+
+[node name="Floor" type="CSGBox3D" parent="PlayerControllerSection" unique_id=873222003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30755615, -0.7842891, -0.3433838)
+material_override = SubResource("StandardMaterial3D_nhfup")
+use_collision = true
+size = Vector3(20.477661, 1, 19.947998)
+
+[node name="Label3D" type="Label3D" parent="PlayerControllerSection" unique_id=1575614385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.235695, 0)
+billboard = 1
+text = "CONTROLE DO JOGADOR"
+font_size = 64
+
+[node name="Ramp" type="CSGBox3D" parent="PlayerControllerSection" unique_id=2105828411]
+transform = Transform3D(1, 0, 0, 0, 0.68613195, -0.72747713, 0, 0.72747713, 0.68613195, -0.44414377, -11.641062, 19.65512)
+material_override = SubResource("StandardMaterial3D_tx354")
+use_collision = true
+size = Vector3(12.112244, 1, 30.277588)
+
+[node name="Floor2" type="CSGBox3D" parent="PlayerControllerSection" unique_id=1391769228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41717386, -22.80958, 32.84067)
+material_override = SubResource("StandardMaterial3D_xw5o4")
+use_collision = true
+size = Vector3(12.114609, 1, 5.1016235)
+
+[node name="Wall" type="CSGBox3D" parent="PlayerControllerSection" unique_id=413175272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40961313, -20.355906, 35.736828)
+material_override = SubResource("StandardMaterial3D_5w0st")
+use_collision = true
+size = Vector3(12.189819, 5.9073486, 1)
