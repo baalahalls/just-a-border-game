@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://db1p7sshlnhbd"]
+
+[ext_resource type="PackedScene" uid="uid://dmfxari8g7dve" path="res://scenes/entities/player/player.tscn" id="1_ixygg"]
+[ext_resource type="Texture2D" uid="uid://bhoocqwd0i1qf" path="res://assets/placeholder/kenney_prototype-textures/PNG/Red/texture_08.png" id="2_20kwy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhfup"]
+albedo_texture = ExtResource("2_20kwy")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_20kwy"]
+
+[sub_resource type="Sky" id="Sky_ixygg"]
+sky_material = SubResource("ProceduralSkyMaterial_20kwy")
+
+[sub_resource type="Environment" id="Environment_ixygg"]
+background_mode = 2
+sky = SubResource("Sky_ixygg")
+
+[node name="Prototype" type="Node3D" unique_id=1631977839]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2110701517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4811153, -3.3690138)
+
+[node name="Player" parent="." unique_id=976522213 instance=ExtResource("1_ixygg")]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=873222003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30755615, -0.7842891, -0.3433838)
+material_override = SubResource("StandardMaterial3D_nhfup")
+size = Vector3(20.477661, 1, 19.947998)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1575614385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.235695, 0)
+billboard = 1
+text = "CONTROLE DO JOGADOR"
+font_size = 64
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1661378864]
+environment = SubResource("Environment_ixygg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2028644992]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+shadow_enabled = true

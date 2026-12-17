@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://dmfxari8g7dve"]
 
+[ext_resource type="Script" uid="uid://dtl2uxfp3oxtf" path="res://scripts/entities/player/player_controller.gd" id="1_1hmtu"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_yel1f"]
 
 [node name="Player" type="CharacterBody3D" unique_id=976522213]
+script = ExtResource("1_1hmtu")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=208838877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
